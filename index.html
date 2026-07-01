@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Клавіатурний тренажер</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">KT</span>
+          <div>
+            <h1>Клавіатурний тренажер</h1>
+            <p>60 секунд точності і швидкості</p>
+          </div>
+        </div>
+
+        <form class="controls" aria-label="Налаштування тренажера">
+          <label class="control">
+            <span>Мова</span>
+            <select id="languageSelect">
+              <option value="uk">Українська</option>
+              <option value="en">English</option>
+              <option value="ru">Русский</option>
+            </select>
+          </label>
+
+          <label class="control control-wide">
+            <span>Текст</span>
+            <select id="textSelect"></select>
+          </label>
+
+          <div class="actions">
+            <button class="button primary" id="startBtn" type="button">Старт</button>
+            <button class="button" id="restartBtn" type="button">Скинути</button>
+            <button class="button" id="randomBtn" type="button">Випадковий</button>
+          </div>
+        </form>
+      </header>
+
+      <main class="app-main">
+        <section class="practice-panel" aria-labelledby="practiceTitle">
+          <div class="panel-head">
+            <h2 id="practiceTitle">Текст</h2>
+            <span class="status-pill" id="sessionStatus">готово</span>
+          </div>
+
+          <div class="runner-track" id="runnerTrack" aria-label="Біжучий текст">
+            <div class="runner-text" id="runnerText"></div>
+          </div>
+
+          <div class="progress-line" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+
+          <div class="key-strip">
+            <div class="key-readout">
+              <span>Натиснута клавіша</span>
+              <strong id="pressedKey">немає</strong>
+            </div>
+            <div class="key-readout">
+              <span>Наступна клавіша</span>
+              <strong id="nextKey">немає</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="stats-panel" aria-labelledby="statsTitle">
+          <div class="panel-head">
+            <h2 id="statsTitle">Результат</h2>
+            <span id="timeLabel">60 сек</span>
+          </div>
+
+          <div class="timer-face" id="timerFace">
+            <div>
+              <strong id="timeLeft">60</strong>
+              <span>сек</span>
+            </div>
+          </div>
+
+          <dl class="stats-list">
+            <div>
+              <dt>Букви за хвилину</dt>
+              <dd id="speedValue">0 букв/хв</dd>
+            </div>
+            <div>
+              <dt>Точність</dt>
+              <dd id="accuracyValue">100%</dd>
+            </div>
+            <div>
+              <dt>Помилки</dt>
+              <dd id="errorsValue">0</dd>
+            </div>
+            <div>
+              <dt>Прогрес</dt>
+              <dd id="progressValue">0/0</dd>
+            </div>
+          </dl>
+
+          <div class="result-panel" id="resultPanel" hidden>
+            <strong id="resultTitle">Готово</strong>
+            <p id="resultText"></p>
+          </div>
+        </aside>
+
+        <section class="keyboard-panel" aria-labelledby="keyboardTitle">
+          <div class="panel-head">
+            <h2 id="keyboardTitle">Клавіатура</h2>
+            <span id="layoutName">українська розкладка</span>
+          </div>
+          <div class="keyboard" id="keyboard" aria-label="Віртуальна клавіатура"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="finish-overlay" id="finishOverlay" hidden>
+      <div class="finish-dialog" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+        <span class="finish-kicker">Час завершено</span>
+        <h2 id="finishTitle">Ви друкуєте <strong id="overlaySpeed">0</strong> букв за хвилину</h2>
+        <p id="overlayDetails">Точність 100%, помилок 0.</p>
+        <button class="button primary" id="overlayRestartBtn" type="button">Спробувати ще раз</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
